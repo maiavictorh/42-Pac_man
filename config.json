@@ -1,0 +1,33 @@
+# Pac-Man test configuration (valid)
+# Lines starting with '#' must be ignored by the parser.
+{
+    # --- general ---
+    "highscore_filename": "highscores.json",
+    "lives": 3,
+    "seed": 42,
+    "level_max_time": 90,
+
+    # --- points ---
+    "pacgum": 42,
+    "points_per_pacgum": 10,
+    "points_per_super_pacgum": 50,
+    "points_per_ghost": 200,
+
+    # --- levels (at least 10) ---
+    "levels": [
+        {"width": 15, "height": 15},
+        {"width": 17, "height": 15},
+        {"width": 17, "height": 17},
+        {"width": 19, "height": 17},
+        {"width": 19, "height": 19},
+        {"width": 21, "height": 19},
+        {"width": 21, "height": 21},
+        {"width": 23, "height": 21},
+        {"width": 23, "height": 23},
+        {"width": 25, "height": 23}
+    ],
+
+    # unknown keys must be ignored without error
+    "unknown_key": "should be ignored",
+    "another_unknown": [1, 2, 3]
+}
