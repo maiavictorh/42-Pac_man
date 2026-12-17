@@ -5,11 +5,12 @@ FLAKE8 = $(VENV)/bin/flake8
 MYPY = $(VENV)/bin/mypy
 RM = rm -rf
 
-MAIN = main.py
+MAIN = pac-man.py
+DEFAULT_CONFIG = config.json
 
 run: $(VENV)
 	clear
-	uv run $(MAIN)
+	uv run $(MAIN) $(DEFAULT_CONFIG)
 
 $(VENV): pyproject.toml
 	uv sync

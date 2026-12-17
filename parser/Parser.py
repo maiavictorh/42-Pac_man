@@ -1,29 +1,30 @@
 import json
-from pydantic import BaseModel, Field, ValidationError
+from typing import Any
 from .ParsingError import ParsingError
 
 
-class Parser(BaseModel):
-    level: list[str]
-    width: int = Field(gt=3, default=20)
-    height: int = Field(gt=3, default=15)
-    lives: int = Field(gt=0, default=3)
-    pacgums: int = Field(gt=0, default=42)
-    points_per_super_pacgum: int = Field(gt=0, default=10)
-    points_per_pacgum: int = Field(gt=0, default=50)
-    points_per_ghost: int = Field(gt=0, default=200)
-    seed: int = Field(default=42)
-    level_max_time: int = Field(default=90)
+class Parser:
+    def __init__(self) -> None:
+        pass
 
-    @classmethod
-    def parse_config(cls, config_file: str) -> "Parser":
+    def parse_config(self, config_file: str) -> Any:
+        clean_json = ""
+
+        if not config_file.endswith(".json"):
+            raise ParsingError("Config file format must be .json")
+
         try:
-            if not config_file.endswith(".json"):
-                raise ParsingError("Config file must be .json format")
             with open(config_file, "r") as file:
-                data = json.load(file)
-            return cls(**data)
-        except FileNotFoundError:
-            raise ParsingError("No such file")
-        except ValidationError as err:
-            raise ParsingError(f"Invalid JSON: {err}")
+                for line in file:
+                    if line.strip().startswith("#"):
+                        continue
+                    clean_json += line
+        except OSError as err:
+            raise ParsingError(err)
+
+        try:
+            data = json.loads(clean_json)
+        except json.JSONDecodeError as err:
+            raise ParsingError(f"Invalid JSON in file [line {err.lineno}]")
+
+        return data
