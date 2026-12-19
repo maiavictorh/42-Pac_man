@@ -18,7 +18,8 @@ def main() -> None:
     except ValidationError as err:
         print(f"\33[31m{err.error_count()} validation errors for Config\33[0m")
         for error in err.errors():
-            print(f"  Invalid {error['loc']}: {error['msg']}")
+            location = ".".join(error['loc'])
+            print(f"  Invalid {location}: {error['msg']}")
     finally:
         exit()
 

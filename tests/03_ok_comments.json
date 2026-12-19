@@ -1,0 +1,9 @@
+# comentario na primeira linha
+{
+    # comentario indentado
+    "width": 30,
+# comentario sem indentacao
+    "height": 25,
+    "lives": 5
+}
+# comentario na ultima linha

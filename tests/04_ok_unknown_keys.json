@@ -1,0 +1,6 @@
+{
+    "lives": 4,
+    "chave_que_nao_existe": 123,
+    "outra": "texto",
+    "mais_uma": [1, 2, 3]
+}
