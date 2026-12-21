@@ -16,7 +16,8 @@ def main() -> None:
     except ParsingError as err:
         print(f"[\33[31mERROR\33[0m] {err}")
     except ValidationError as err:
-        print(f"\33[31m{err.error_count()} validation errors for Config\33[0m")
+        print("[\33[93mWARNING\33[0m]", end=" ")
+        print(f"{err.error_count()} validation errors for Config")
         for error in err.errors():
             location = ".".join(error['loc'])
             print(f"  Invalid {location}: {error['msg']}")

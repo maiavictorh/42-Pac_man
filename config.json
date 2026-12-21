@@ -8,7 +8,7 @@
     "level_max_time": 120,
 
     # --- points ---
-    "pacgum": 42,
+    "pacgums": 42,
     "points_per_pacgum": 50,
     "points_per_super_pacgum": 150,
     "points_per_ghost": 400,

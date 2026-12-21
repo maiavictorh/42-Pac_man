@@ -27,7 +27,7 @@ clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} +
 
 fclean: clean
-	$(RM) $(VENV)
+	$(RM) $(VENV) uv.lock
 
 re: fclean install run
 

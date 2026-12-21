@@ -6,7 +6,7 @@ class Config(BaseModel):
     width: int = Field(gt=3, default=20)
     height: int = Field(gt=3, default=15)
     lives: int = Field(gt=0, default=3)
-    pacgum: int = Field(gt=0, default=42)
+    pacgums: int = Field(gt=0, default=42)
     points_per_super_pacgum: int = Field(gt=0, default=10)
     points_per_pacgum: int = Field(gt=0, default=50)
     points_per_ghost: int = Field(gt=0, default=200)
