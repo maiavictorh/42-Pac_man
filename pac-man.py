@@ -14,7 +14,7 @@ def main() -> None:
         print(config.highscore_filename)
 
     except ParsingError as err:
-        print(f"\33[31mERROR\33[0m: {err}")
+        print(f"[\33[31mERROR\33[0m] {err}")
     except ValidationError as err:
         print(f"\33[31m{err.error_count()} validation errors for Config\33[0m")
         for error in err.errors():
