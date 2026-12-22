@@ -21,8 +21,6 @@ def main() -> None:
         for error in err.errors():
             location = ".".join(error['loc'])
             print(f"  Invalid {location}: {error['msg']}")
-    finally:
-        exit()
 
 
 if __name__ == "__main__":

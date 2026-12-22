@@ -13,7 +13,7 @@
     "points_per_super_pacgum": 150,
     "points_per_ghost": 400,
 
-    # --- levels (at least 10) ---
+    // --- levels (at least 10) ---
     "levels": [
         {"width": 15, "height": 15},
         {"width": 20, "height": 15},
@@ -27,7 +27,7 @@
         {"width": 40, "height": 35}
     ],
 
-    # unknown keys must be ignored without error
+    // unknown keys must be ignored without error
     "unknown_key": "should be ignored",
     "another_unknown": [1, 2, 3]
 }

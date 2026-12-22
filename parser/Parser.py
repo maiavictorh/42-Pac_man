@@ -13,7 +13,8 @@ class Parser:
         try:
             with open(config_file, "r") as file:
                 for line in file:
-                    if line.strip().startswith("#"):
+                    if line.strip().startswith("#") \
+                       or line.strip().startswith("//"):
                         continue
                     clean_json += line
         except OSError as err:
@@ -25,6 +26,9 @@ class Parser:
         try:
             data = json.loads(clean_json)
         except json.JSONDecodeError as err:
-            raise ParsingError(f"Invalid JSON in file [line {err.lineno}]")
+            raise ParsingError(f"Invalid JSON [line {err.lineno}]")
+
+        if isinstance(data, dict) is False:
+            raise ParsingError("Config root must be a JSON object")
 
         return data
